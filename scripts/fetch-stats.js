@@ -167,8 +167,6 @@ export function generateStatsSVG(stats) {
 
 export function generateLanguageSVG(stats) {
     const width = 844;
-    const chipStartX = 135;
-    const chipMaxX = width - 28;
     const languages = stats.topLanguages
         .slice(0, 6)
         .filter((lang) => Number.isFinite(lang.percentage) && lang.percentage > 0)
@@ -189,41 +187,13 @@ export function generateLanguageSVG(stats) {
         entries.push({ name: "Other", color: "#514864", percentage: remainder });
     }
 
-    let x = chipStartX;
-    let row = 0;
-    let langItems = "";
-
-    entries.forEach((lang) => {
-        const name = escapeXml(lang.name);
-        const percentage = lang.percentage.toFixed(1);
-        const chipWidth = Math.max(84, `${lang.name} ${percentage}%`.length * 7 + 42);
-
-        if (x + chipWidth > chipMaxX) {
-            x = chipStartX;
-            row += 1;
-        }
-
-        const y = 43 + row * 39;
-        langItems += `
-      <g>
-        <rect x="${x}" y="${y}" width="${chipWidth}" height="28" rx="6" fill="#11111A" stroke="#382653" />
-        <circle cx="${x + 12}" cy="${y + 14}" r="4" fill="${escapeXml(lang.color)}" />
-        <text x="${x + 22}" y="${y + 18}" class="lang-name">${name} ${percentage}%</text>
-      </g>`;
-        x += chipWidth + 10;
-    });
-
-    if (langItems === "") {
-        langItems = `<text x="${chipStartX}" y="72" class="empty-state">No language data available</text>`;
-    }
-    langItems = langItems.trim();
-
     const hasLanguages = entries.length > 0;
-    const height = Math.max(190, 82 + Math.min(entries.length, 4) * 27 + 12);
+    const height = Math.max(190, 94 + Math.min(entries.length, 4) * 28 + 12);
     const chartX = 88;
-    const chartY = 124;
-    const chartRadius = 45;
+    const chartY = height / 2 + 27;
+    const chartRadius = 50;
     const legendX = [178, 500];
+    const barWidth = 174;
     let angle = -90;
     const pieSegments = entries.map((lang) => {
         const startAngle = angle;
@@ -246,19 +216,23 @@ export function generateLanguageSVG(stats) {
     }).join("");
     const legendItems = entries.map((lang, index) => {
         const column = Math.floor(index / 4);
-        const legendRow = index % 4;
-        const y = 87 + legendRow * 27;
+        const row = index % 4;
+        const y = 92 + row * 28;
         const columnX = legendX[column];
+        const usedWidth = barWidth * lang.percentage / 100;
         return `
         <circle cx="${columnX}" cy="${y - 4}" r="4" fill="${escapeXml(lang.color)}" />
         <text x="${columnX + 12}" y="${y}" class="lang-name">${escapeXml(lang.name)}</text>
+        <rect x="${columnX + 88}" y="${y - 12}" width="${barWidth}" height="8" rx="4" fill="#1B2735" />
+        ${usedWidth > 0 ? `<rect x="${columnX + 88}" y="${y - 12}" width="${usedWidth}" height="8" rx="${Math.min(4, usedWidth / 2)}" fill="${escapeXml(lang.color)}" />` : ""}
         <text x="${columnX + 292}" y="${y}" class="lang-percent" text-anchor="end">${lang.percentage.toFixed(1)}%</text>`;
     }).join("").trim();
+    const emptyState = `<text x="${legendX[0]}" y="${chartY}" class="empty-state">No language data available</text>`;
 
     return `
     <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="languages-title languages-desc">
-      <title id="languages-title">Programming language usage pie chart</title>
-      <desc id="languages-desc">A pie chart showing language shares as percentages, with remaining languages grouped as Other.</desc>
+      <title id="languages-title">Programming language usage</title>
+      <desc id="languages-desc">A pie chart and percentage bars show language shares, with remaining languages grouped as Other.</desc>
       <defs>
         <clipPath id="languages-clip"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" /></clipPath>
         <radialGradient id="languages-purple"><stop stop-color="#7217FF" stop-opacity=".48" /><stop offset="1" stop-color="#7217FF" stop-opacity="0" /></radialGradient>
@@ -281,7 +255,7 @@ export function generateLanguageSVG(stats) {
         <text x="32" y="60" class="category">LANGUAGES</text>
         ${hasLanguages ? `<circle cx="${chartX}" cy="${chartY}" r="${chartRadius}" fill="#17131F" />
         <g>${pieSegments}</g>
-        ${legendItems}` : langItems}
+        ${legendItems}` : emptyState}
       </g>
     </svg>
   `;
@@ -289,12 +263,25 @@ export function generateLanguageSVG(stats) {
 
 export function generateAboutSVG() {
     const width = 844;
-    const height = 110;
+    const height = 236;
+    const highlights = [
+        "Building projects with JavaScript and Node.js",
+        "Exploring GitHub Actions and API integrations",
+        "Improving my understanding of clean, maintainable code",
+        "Open to collaboration on interesting ideas and useful tools",
+    ];
+    const highlightItems = highlights.map((highlight, index) => {
+        const y = 123 + index * 26;
+        const color = index % 2 === 0 ? "#9A70FF" : "#60A5FA";
+        return `
+        <circle cx="39" cy="${y - 4}" r="3" fill="${color}" />
+        <text x="53" y="${y}" class="highlight">${escapeXml(highlight)}</text>`;
+    }).join("").trim();
 
     return `
     <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="about-title about-desc">
       <title id="about-title">About Abhinay</title>
-      <desc id="about-desc">Self-taught developer building practical projects and exploring new ideas.</desc>
+      <desc id="about-desc">A self-taught developer who enjoys turning ideas into practical solutions and learning by building. Interested in web development, automation, and developer tools.</desc>
       <defs>
         <clipPath id="about-clip"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" /></clipPath>
         <radialGradient id="about-purple"><stop stop-color="#7217FF" stop-opacity=".42" /><stop offset="1" stop-color="#7217FF" stop-opacity="0" /></radialGradient>
@@ -302,16 +289,19 @@ export function generateAboutSVG() {
       </defs>
       <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" fill="#08080D" stroke="#21163B" />
       <g clip-path="url(#about-clip)">
-        <ellipse cx="160" cy="122" rx="260" ry="85" fill="url(#about-purple)" />
-        <ellipse cx="710" cy="120" rx="230" ry="80" fill="url(#about-blue)" />
+        <ellipse cx="160" cy="248" rx="260" ry="120" fill="url(#about-purple)" />
+        <ellipse cx="710" cy="246" rx="230" ry="115" fill="url(#about-blue)" />
       </g>
       <g font-family="Segoe UI, Ubuntu, sans-serif">
         <style>
           .section-title { fill: #9A70FF; font-size: 11px; font-weight: 700; letter-spacing: 3px; }
           .intro { fill: #D7D2E2; font-size: 14px; }
+          .highlight { fill: #A9A3B5; font-size: 12px; }
         </style>
         <text x="32" y="31" class="section-title">ABOUT ME</text>
-        <text x="32" y="68" class="intro">Self-taught developer building practical projects and exploring new ideas.</text>
+        <text x="32" y="62" class="intro">I'm a self-taught developer who enjoys turning ideas into practical solutions and learning by building.</text>
+        <text x="32" y="84" class="intro">My interests include web development, automation, and developer tools.</text>
+        ${highlightItems}
       </g>
     </svg>
   `.trim();
