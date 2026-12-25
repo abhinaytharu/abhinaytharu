@@ -24,8 +24,8 @@ I'm a self-taught developer who enjoys turning ideas into practical solutions an
   <a href="https://www.linkedin.com/in/abhinaytharu/">
     <img src="https://img.shields.io/badge/LinkedIn-0D1117?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn profile" />
   </a>
-  <a href="mailto:abhinaytharu5@gmail.com">
-    <img src="https://img.shields.io/badge/Email-0D1117?style=for-the-badge&logo=gmail&logoColor=EA4335" alt="Email abhinaytharu5@gmail.com" />
+  <a href="https://www.instagram.com/abhinaytharu/">
+    <img src="https://img.shields.io/badge/Instagram-0D1117?style=for-the-badge&logo=instagram&logoColor=E4405F" alt="Instagram abhinaytharu" />
   </a>
   <a href="https://discord.com/users/762504348516876288">
     <img src="https://img.shields.io/badge/Discord-0D1117?style=for-the-badge&logo=discord&logoColor=5865F2" alt="Discord abhinaytharu" />
