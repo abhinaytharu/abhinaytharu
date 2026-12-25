@@ -169,13 +169,36 @@ export function generateLanguageSVG(stats) {
     const width = 844;
     const chipStartX = 135;
     const chipMaxX = width - 28;
+    const barX = 32;
+    const barWidth = width - 64;
+    const languages = stats.topLanguages
+        .slice(0, 6)
+        .filter((lang) => Number.isFinite(lang.percentage) && lang.percentage > 0)
+        .map((lang) => ({
+            name: lang.name,
+            color: lang.color || "#9A70FF",
+            percentage: Math.min(100, lang.percentage),
+        }));
+    const percentageTotal = languages.reduce((total, lang) => total + lang.percentage, 0);
+    const scale = percentageTotal > 100 ? 100 / percentageTotal : 1;
+    const entries = languages.map((lang) => ({
+        ...lang,
+        percentage: lang.percentage * scale,
+    }));
+    const remainder = Math.max(0, 100 - entries.reduce((total, lang) => total + lang.percentage, 0));
+
+    if (entries.length > 0 && remainder > 0.05) {
+        entries.push({ name: "Other", color: "#514864", percentage: remainder });
+    }
+
     let x = chipStartX;
     let row = 0;
     let langItems = "";
 
-    stats.topLanguages.slice(0, 6).forEach((lang) => {
+    entries.forEach((lang) => {
         const name = escapeXml(lang.name);
-        const chipWidth = Math.max(56, lang.name.length * 8 + 24);
+        const percentage = lang.percentage.toFixed(1);
+        const chipWidth = Math.max(84, `${lang.name} ${percentage}%`.length * 7 + 42);
 
         if (x + chipWidth > chipMaxX) {
             x = chipStartX;
@@ -186,7 +209,8 @@ export function generateLanguageSVG(stats) {
         langItems += `
       <g>
         <rect x="${x}" y="${y}" width="${chipWidth}" height="28" rx="6" fill="#11111A" stroke="#382653" />
-        <text x="${x + chipWidth / 2}" y="${y + 18}" class="lang-name" text-anchor="middle">${name}</text>
+        <circle cx="${x + 12}" cy="${y + 14}" r="4" fill="${escapeXml(lang.color)}" />
+        <text x="${x + 22}" y="${y + 18}" class="lang-name">${name} ${percentage}%</text>
       </g>`;
         x += chipWidth + 10;
     });
@@ -196,13 +220,29 @@ export function generateLanguageSVG(stats) {
     }
     langItems = langItems.trim();
 
-    const height = Math.max(160, 82 + (row + 1) * 39);
+    const hasLanguages = entries.length > 0;
+    const barTitleY = hasLanguages ? 43 + row * 39 + 51 : 0;
+    const barY = barTitleY + 10;
+    const height = Math.max(160, hasLanguages ? barY + 34 : 160);
+    let barOffset = 0;
+    const usageSegments = entries.map((lang, index) => {
+        const segmentWidth = index === entries.length - 1
+            ? barWidth - barOffset
+            : barWidth * (lang.percentage / 100);
+        const segment = segmentWidth > 0
+            ? `<rect x="${barX + barOffset}" y="${barY}" width="${segmentWidth}" height="10" fill="${escapeXml(lang.color)}" />`
+            : "";
+        barOffset += segmentWidth;
+        return segment;
+    }).join("");
 
     return `
-    <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="languages-title">
+    <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="languages-title languages-desc">
       <title id="languages-title">Most used programming languages</title>
+      <desc id="languages-desc">Language shares are shown as percentages, with remaining languages grouped as Other.</desc>
       <defs>
         <clipPath id="languages-clip"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" /></clipPath>
+        <clipPath id="usage-clip"><rect x="${barX}" y="${barY}" width="${barWidth}" height="10" rx="5" /></clipPath>
         <radialGradient id="languages-purple"><stop stop-color="#7217FF" stop-opacity=".48" /><stop offset="1" stop-color="#7217FF" stop-opacity="0" /></radialGradient>
         <radialGradient id="languages-blue"><stop stop-color="#006EFF" stop-opacity=".4" /><stop offset="1" stop-color="#006EFF" stop-opacity="0" /></radialGradient>
       </defs>
@@ -217,13 +257,63 @@ export function generateLanguageSVG(stats) {
           .category { fill: #9A70FF; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
           .lang-name { fill: #C9C1DA; font-size: 12px; font-weight: 600; }
           .empty-state { fill: #8B8498; font-size: 12px; }
+          .usage-label { fill: #71618D; font-size: 9px; font-weight: 700; letter-spacing: 2px; }
         </style>
         <text x="32" y="29" class="section-title">TECH STACK</text>
         <text x="32" y="60" class="category">LANGUAGES</text>
         ${langItems}
+        ${hasLanguages ? `<text x="${barX}" y="${barTitleY}" class="usage-label">LANGUAGE USAGE</text>
+        <rect x="${barX}" y="${barY}" width="${barWidth}" height="10" rx="5" fill="#17131F" />
+        <g clip-path="url(#usage-clip)">${usageSegments}</g>` : ""}
       </g>
     </svg>
   `;
+}
+
+export function generateAboutSVG() {
+    const width = 844;
+    const height = 236;
+    const highlights = [
+        "Building projects with JavaScript and Node.js",
+        "Exploring GitHub Actions and API integrations",
+        "Improving my understanding of clean, maintainable code",
+        "Open to collaboration on interesting ideas and useful tools",
+    ];
+    const highlightItems = highlights.map((highlight, index) => {
+        const y = 123 + index * 26;
+        const color = index % 2 === 0 ? "#9A70FF" : "#60A5FA";
+        return `
+        <circle cx="39" cy="${y - 4}" r="3" fill="${color}" />
+        <text x="53" y="${y}" class="highlight">${escapeXml(highlight)}</text>`;
+    }).join("").trim();
+
+    return `
+    <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="about-title about-desc">
+      <title id="about-title">About Abhinay</title>
+      <desc id="about-desc">A self-taught developer who enjoys turning ideas into practical solutions and learning by building. Interested in web development, automation, and developer tools.</desc>
+      <defs>
+        <clipPath id="about-clip"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" /></clipPath>
+        <radialGradient id="about-purple"><stop stop-color="#7217FF" stop-opacity=".42" /><stop offset="1" stop-color="#7217FF" stop-opacity="0" /></radialGradient>
+        <radialGradient id="about-blue"><stop stop-color="#006EFF" stop-opacity=".32" /><stop offset="1" stop-color="#006EFF" stop-opacity="0" /></radialGradient>
+      </defs>
+      <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" fill="#08080D" stroke="#21163B" />
+      <g clip-path="url(#about-clip)">
+        <ellipse cx="160" cy="248" rx="260" ry="120" fill="url(#about-purple)" />
+        <ellipse cx="710" cy="246" rx="230" ry="115" fill="url(#about-blue)" />
+      </g>
+      <g font-family="Segoe UI, Ubuntu, sans-serif">
+        <style>
+          .section-title { fill: #9A70FF; font-size: 11px; font-weight: 700; letter-spacing: 3px; }
+          .intro { fill: #D7D2E2; font-size: 14px; }
+          .highlight { fill: #A9A3B5; font-size: 12px; }
+        </style>
+        <text x="32" y="31" class="section-title">ABOUT ME</text>
+        <text x="32" y="62" class="intro">I'm a self-taught developer who enjoys turning ideas into practical solutions and learning by building.</text>
+        <text x="32" y="84" class="intro">My interests include web development, automation, and developer tools.</text>
+        ${highlightItems}
+      </g>
+    </svg>
+  `.trim();
 }
 
 async function main() {
@@ -232,12 +322,14 @@ async function main() {
 
     const svgContent = generateStatsSVG(stats);
     const langSvgContent = generateLanguageSVG(stats);
+    const aboutSvgContent = generateAboutSVG();
 
     const generatedDir = path.join(process.cwd(), "generated");
     await fs.mkdir(generatedDir, { recursive: true });
 
     await fs.writeFile(path.join(generatedDir, "stats.svg"), svgContent);
     await fs.writeFile(path.join(generatedDir, "languages.svg"), langSvgContent);
+    await fs.writeFile(path.join(generatedDir, "about.svg"), aboutSvgContent);
 
     console.log("Stats generated successfully!");
 }

@@ -4,12 +4,9 @@
 
 ## About Me
 
-I'm a self-taught developer who enjoys turning ideas into practical solutions and learning by building. My interests include web development, automation, and developer tools.
-
-- Building projects with JavaScript and Node.js
-- Exploring GitHub Actions and API integrations
-- Improving my understanding of clean, maintainable code
-- Open to collaboration on interesting ideas and useful tools
+<div align="center">
+  <img src="./generated/about.svg" alt="About Abhinay: self-taught developer interested in practical solutions, web development, automation, and developer tools. Builds with JavaScript and Node.js, explores GitHub Actions and APIs, values clean code, and is open to collaboration." width="100%" />
+</div>
 
 ## GitHub Stats
 
