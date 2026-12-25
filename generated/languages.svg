@@ -1,48 +1,49 @@
 
-    <svg width="350" height="180" viewBox="0 0 350 180" xmlns="http://www.w3.org/2000/svg">
-      <style>
-    .header { font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #E4E2E2; }
-    .lang-name { font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #E4E2E2; }
-    .card-bg { fill: #161B22; stroke: #30363D; stroke-width: 1px; rx: 10px; }
-
-    @media (prefers-color-scheme: light) {
-      .header { fill: #24292f; }
-      .lang-name { fill: #24292f; }
-      .card-bg { fill: #ffffff; stroke: #e1e4e8; }
-    }
-  </style>
-      <rect x="1" y="1" width="348" height="178" class="card-bg"/>
-      <text x="25" y="35" class="header">Most Used Languages</text>
-      
-      <g transform="translate(25, 65)">
-        <circle cx="5" cy="6" r="5" fill="#dea584" />
-        <text x="20" y="10" class="lang-name">Rust (62.0%)</text>
+    <svg width="844" height="160" viewBox="0 0 844 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="languages-title">
+      <title id="languages-title">Most used programming languages</title>
+      <defs>
+        <clipPath id="languages-clip"><rect x="1" y="1" width="842" height="158" rx="17" /></clipPath>
+        <radialGradient id="languages-purple"><stop stop-color="#7217FF" stop-opacity=".48" /><stop offset="1" stop-color="#7217FF" stop-opacity="0" /></radialGradient>
+        <radialGradient id="languages-blue"><stop stop-color="#006EFF" stop-opacity=".4" /><stop offset="1" stop-color="#006EFF" stop-opacity="0" /></radialGradient>
+      </defs>
+      <rect x="1" y="1" width="842" height="158" rx="17" fill="#08080D" stroke="#21163B" />
+      <g clip-path="url(#languages-clip)">
+        <ellipse cx="210" cy="174" rx="250" ry="105" fill="url(#languages-purple)" />
+        <ellipse cx="700" cy="174" rx="210" ry="95" fill="url(#languages-blue)" />
       </g>
-    
-      <g transform="translate(25, 90)">
-        <circle cx="5" cy="6" r="5" fill="#3178c6" />
-        <text x="20" y="10" class="lang-name">TypeScript (16.1%)</text>
+      <g font-family="Segoe UI, Ubuntu, sans-serif">
+        <style>
+          .section-title { fill: #71618D; font-size: 10px; font-weight: 700; letter-spacing: 3px; }
+          .category { fill: #9A70FF; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+          .lang-name { fill: #C9C1DA; font-size: 12px; font-weight: 600; }
+          .empty-state { fill: #8B8498; font-size: 12px; }
+        </style>
+        <text x="32" y="29" class="section-title">TECH STACK</text>
+        <text x="32" y="60" class="category">LANGUAGES</text>
+        <g>
+        <rect x="135" y="43" width="56" height="28" rx="6" fill="#11111A" stroke="#382653" />
+        <text x="163" y="61" class="lang-name" text-anchor="middle">Rust</text>
       </g>
-    
-      <g transform="translate(25, 115)">
-        <circle cx="5" cy="6" r="5" fill="#f1e05a" />
-        <text x="20" y="10" class="lang-name">JavaScript (10.1%)</text>
+      <g>
+        <rect x="201" y="43" width="104" height="28" rx="6" fill="#11111A" stroke="#382653" />
+        <text x="253" y="61" class="lang-name" text-anchor="middle">TypeScript</text>
       </g>
-    
-      <g transform="translate(25, 140)">
-        <circle cx="5" cy="6" r="5" fill="#e34c26" />
-        <text x="20" y="10" class="lang-name">HTML (3.2%)</text>
+      <g>
+        <rect x="315" y="43" width="104" height="28" rx="6" fill="#11111A" stroke="#382653" />
+        <text x="367" y="61" class="lang-name" text-anchor="middle">JavaScript</text>
       </g>
-    
-      <g transform="translate(25, 165)">
-        <circle cx="5" cy="6" r="5" fill="#663399" />
-        <text x="20" y="10" class="lang-name">CSS (3.1%)</text>
+      <g>
+        <rect x="429" y="43" width="56" height="28" rx="6" fill="#11111A" stroke="#382653" />
+        <text x="457" y="61" class="lang-name" text-anchor="middle">HTML</text>
       </g>
-    
-      <g transform="translate(25, 190)">
-        <circle cx="5" cy="6" r="5" fill="#00B4AB" />
-        <text x="20" y="10" class="lang-name">Dart (2.3%)</text>
+      <g>
+        <rect x="495" y="43" width="56" height="28" rx="6" fill="#11111A" stroke="#382653" />
+        <text x="523" y="61" class="lang-name" text-anchor="middle">CSS</text>
       </g>
-    
+      <g>
+        <rect x="561" y="43" width="56" height="28" rx="6" fill="#11111A" stroke="#382653" />
+        <text x="589" y="61" class="lang-name" text-anchor="middle">Dart</text>
+      </g>
+      </g>
     </svg>
   

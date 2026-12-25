@@ -2,22 +2,11 @@ import { graphql } from "@octokit/graphql";
 import { config } from "dotenv";
 import fs from "fs/promises";
 import path from "path";
+import { fileURLToPath } from "node:url";
 
 config();
 
 const USERNAME = "abhinaytharu";
-const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
-
-if (!TOKEN) {
-    console.error("Error: GH_TOKEN or GITHUB_TOKEN is not defined in environment variables.");
-    process.exit(1);
-}
-
-const ghql = graphql.defaults({
-    headers: {
-        authorization: `token ${TOKEN}`,
-    },
-});
 
 const query = `
   query userInfo($login: String!) {
@@ -64,6 +53,19 @@ const query = `
 
 async function fetchStats() {
     console.log(`Fetching stats for ${USERNAME}...`);
+    const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
+
+    if (!token) {
+        console.error("Error: GH_TOKEN or GITHUB_TOKEN is not defined in environment variables.");
+        process.exit(1);
+    }
+
+    const ghql = graphql.defaults({
+        headers: {
+            authorization: `token ${token}`,
+        },
+    });
+
     try {
         const data = await ghql(query, { login: USERNAME });
         return data.user;
@@ -113,98 +115,113 @@ function processStats(user) {
     return stats;
 }
 
-function generateStatsSVG(stats) {
-    const width = 450;
-    const height = 180; // Compact height
+function escapeXml(value) {
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&apos;");
+}
 
-    // Clean Aesthetic Styles with Light/Dark Mode Support
-    const css = `
-    .header { font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #E4E2E2; }
-    .stat { font: 400 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: #949494; }
-    .stat-bold { font: 700 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: #E4E2E2; }
-    .icon { fill: #58A6FF; }
-    .card-bg { fill: #161B22; stroke: #30363D; stroke-width: 1px; rx: 10px; }
-
-    @media (prefers-color-scheme: light) {
-      .header { fill: #24292f; }
-      .stat { fill: #57606a; }
-      .stat-bold { fill: #24292f; }
-      .icon { fill: #0969da; }
-      .card-bg { fill: #ffffff; stroke: #e1e4e8; }
-    }
-  `;
-
-    // Icons (Simple Paths)
-    const icons = {
-        star: `<path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/>`,
-        commit: `<path d="M10.5 7.75a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zm1.43.75a4.002 4.002 0 01-7.86 0H.75a.75.75 0 110-1.5h3.32a4.001 4.001 0 017.86 0h3.32a.75.75 0 110 1.5h-3.32z"/>`,
-        repo: `<path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/>`,
-    };
+export function generateStatsSVG(stats) {
+    const width = 844;
+    const height = 138;
+    const metrics = [
+        { label: "REPOS", value: stats.totalRepos, color: "#B58CFF" },
+        { label: "STARS", value: stats.totalStars, color: "#60A5FA" },
+        { label: "COMMITS", value: stats.totalCommits, color: "#F5A623" },
+    ];
+    const metricItems = metrics.map((metric, index) => {
+        const x = (width / metrics.length) * (index + 0.5);
+        return `
+      <text x="${x}" y="70" class="metric-value" fill="${metric.color}">${Number(metric.value).toLocaleString("en-US")}</text>
+      <text x="${x}" y="91" class="metric-label">${metric.label}</text>`;
+    }).join("").trim();
 
     return `
-    <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
-      <style>${css}</style>
-      <rect x="1" y="1" width="${width - 2}" height="${height - 2}" class="card-bg"/>
-      
-      <text x="25" y="35" class="header">${stats.name}'s GitHub Stats</text>
-
-      <g transform="translate(25, 65)">
-        <svg class="icon" x="0" y="0" width="16" height="16" viewBox="0 0 16 16">${icons.star}</svg>
-        <text x="25" y="12" class="stat">Total Stars:</text>
-        <text x="130" y="12" class="stat-bold">${stats.totalStars}</text>
+    <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stats-title">
+      <title id="stats-title">GitHub repositories, stars, and commits</title>
+      <defs>
+        <clipPath id="stats-clip"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" /></clipPath>
+        <radialGradient id="stats-purple"><stop stop-color="#7217FF" stop-opacity=".55" /><stop offset="1" stop-color="#7217FF" stop-opacity="0" /></radialGradient>
+        <radialGradient id="stats-blue"><stop stop-color="#006EFF" stop-opacity=".55" /><stop offset="1" stop-color="#006EFF" stop-opacity="0" /></radialGradient>
+      </defs>
+      <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" fill="#08080D" stroke="#2A1745" />
+      <g clip-path="url(#stats-clip)">
+        <ellipse cx="90" cy="145" rx="200" ry="88" fill="url(#stats-purple)" />
+        <ellipse cx="430" cy="150" rx="190" ry="90" fill="url(#stats-blue)" />
+        <ellipse cx="790" cy="145" rx="180" ry="85" fill="url(#stats-purple)" />
       </g>
-
-      <g transform="translate(25, 95)">
-        <svg class="icon" x="0" y="0" width="16" height="16" viewBox="0 0 16 16">${icons.commit}</svg>
-        <text x="25" y="12" class="stat">Total Commits:</text>
-        <text x="130" y="12" class="stat-bold">${stats.totalCommits}</text>
+      <path d="M281.5 29v78M562.5 29v78" stroke="#1C1A24" />
+      <g text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">
+        <style>
+          .metric-value { font-size: 30px; font-weight: 700; }
+          .metric-label { fill: #696477; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+        </style>
+        ${metricItems}
       </g>
-
-      <g transform="translate(25, 125)">
-        <svg class="icon" x="0" y="0" width="16" height="16" viewBox="0 0 16 16">${icons.repo}</svg>
-        <text x="25" y="12" class="stat">Repositories:</text>
-        <text x="130" y="12" class="stat-bold">${stats.totalRepos}</text>
-      </g>
-      
-      <!-- Right Side: Languages ? (Maybe separate card or compact right side) -->
     </svg>
   `;
 }
 
-function generateLanguageSVG(stats) {
-    const width = 350;
-    const height = 180;
-
-    const css = `
-    .header { font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #E4E2E2; }
-    .lang-name { font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #E4E2E2; }
-    .card-bg { fill: #161B22; stroke: #30363D; stroke-width: 1px; rx: 10px; }
-
-    @media (prefers-color-scheme: light) {
-      .header { fill: #24292f; }
-      .lang-name { fill: #24292f; }
-      .card-bg { fill: #ffffff; stroke: #e1e4e8; }
-    }
-  `;
-
+export function generateLanguageSVG(stats) {
+    const width = 844;
+    const chipStartX = 135;
+    const chipMaxX = width - 28;
+    let x = chipStartX;
+    let row = 0;
     let langItems = "";
-    let y = 65;
-    stats.topLanguages.forEach((lang) => {
+
+    stats.topLanguages.slice(0, 6).forEach((lang) => {
+        const name = escapeXml(lang.name);
+        const chipWidth = Math.max(56, lang.name.length * 8 + 24);
+
+        if (x + chipWidth > chipMaxX) {
+            x = chipStartX;
+            row += 1;
+        }
+
+        const y = 43 + row * 39;
         langItems += `
-      <g transform="translate(25, ${y})">
-        <circle cx="5" cy="6" r="5" fill="${lang.color}" />
-        <text x="20" y="10" class="lang-name">${lang.name} (${lang.percentage.toFixed(1)}%)</text>
-      </g>
-    `;
-        y += 25;
+      <g>
+        <rect x="${x}" y="${y}" width="${chipWidth}" height="28" rx="6" fill="#11111A" stroke="#382653" />
+        <text x="${x + chipWidth / 2}" y="${y + 18}" class="lang-name" text-anchor="middle">${name}</text>
+      </g>`;
+        x += chipWidth + 10;
     });
 
+    if (langItems === "") {
+        langItems = `<text x="${chipStartX}" y="72" class="empty-state">No language data available</text>`;
+    }
+    langItems = langItems.trim();
+
+    const height = Math.max(160, 82 + (row + 1) * 39);
+
     return `
-    <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
-      <style>${css}</style>
-      <rect x="1" y="1" width="${width - 2}" height="${height - 2}" class="card-bg"/>
-      <text x="25" y="35" class="header">Most Used Languages</text>
-      ${langItems}
+    <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="languages-title">
+      <title id="languages-title">Most used programming languages</title>
+      <defs>
+        <clipPath id="languages-clip"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" /></clipPath>
+        <radialGradient id="languages-purple"><stop stop-color="#7217FF" stop-opacity=".48" /><stop offset="1" stop-color="#7217FF" stop-opacity="0" /></radialGradient>
+        <radialGradient id="languages-blue"><stop stop-color="#006EFF" stop-opacity=".4" /><stop offset="1" stop-color="#006EFF" stop-opacity="0" /></radialGradient>
+      </defs>
+      <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" fill="#08080D" stroke="#21163B" />
+      <g clip-path="url(#languages-clip)">
+        <ellipse cx="210" cy="174" rx="250" ry="105" fill="url(#languages-purple)" />
+        <ellipse cx="700" cy="174" rx="210" ry="95" fill="url(#languages-blue)" />
+      </g>
+      <g font-family="Segoe UI, Ubuntu, sans-serif">
+        <style>
+          .section-title { fill: #71618D; font-size: 10px; font-weight: 700; letter-spacing: 3px; }
+          .category { fill: #9A70FF; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+          .lang-name { fill: #C9C1DA; font-size: 12px; font-weight: 600; }
+          .empty-state { fill: #8B8498; font-size: 12px; }
+        </style>
+        <text x="32" y="29" class="section-title">TECH STACK</text>
+        <text x="32" y="60" class="category">LANGUAGES</text>
+        ${langItems}
+      </g>
     </svg>
   `;
 }
@@ -225,4 +242,6 @@ async function main() {
     console.log("Stats generated successfully!");
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+    main();
+}

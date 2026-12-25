@@ -14,8 +14,9 @@ I'm a self-taught developer who enjoys turning ideas into practical solutions an
 ## GitHub Stats
 
 <div align="center">
-  <img src="./generated/stats.svg" alt="GitHub statistics" height="180" />
-  <img src="./generated/languages.svg" alt="Top programming languages" height="180" />
+  <img src="./generated/stats.svg" alt="Repositories, stars, and commits" width="100%" />
+  <br />
+  <img src="./generated/languages.svg" alt="Technology stack and top programming languages" width="100%" />
 </div>
 
 ## Connect
