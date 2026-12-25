@@ -225,7 +225,7 @@ export function generateLanguageSVG(stats) {
         <text x="${columnX + 12}" y="${y}" class="lang-name">${escapeXml(lang.name)}</text>
         <rect x="${columnX + 88}" y="${y - 12}" width="${barWidth}" height="8" rx="4" fill="#1B2735" />
         ${usedWidth > 0 ? `<rect x="${columnX + 88}" y="${y - 12}" width="${usedWidth}" height="8" rx="${Math.min(4, usedWidth / 2)}" fill="${escapeXml(lang.color)}" />` : ""}
-        <text x="${columnX + 292}" y="${y}" class="lang-percent" text-anchor="end">${lang.percentage.toFixed(1)}%</text>`;
+        <text x="${columnX + 310}" y="${y}" class="lang-percent" text-anchor="end">${lang.percentage.toFixed(1)}%</text>`;
     }).join("").trim();
     const emptyState = `<text x="${legendX[0]}" y="${chartY}" class="empty-state">No language data available</text>`;
 

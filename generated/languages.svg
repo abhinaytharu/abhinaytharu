@@ -28,37 +28,37 @@
         <text x="190" y="92" class="lang-name">Rust</text>
         <rect x="266" y="80" width="174" height="8" rx="4" fill="#1B2735" />
         <rect x="266" y="80" width="107.88" height="8" rx="4" fill="#dea584" />
-        <text x="470" y="92" class="lang-percent" text-anchor="end">62.0%</text>
+        <text x="488" y="92" class="lang-percent" text-anchor="end">62.0%</text>
         <circle cx="178" cy="116" r="4" fill="#3178c6" />
         <text x="190" y="120" class="lang-name">TypeScript</text>
         <rect x="266" y="108" width="174" height="8" rx="4" fill="#1B2735" />
         <rect x="266" y="108" width="28.014" height="8" rx="4" fill="#3178c6" />
-        <text x="470" y="120" class="lang-percent" text-anchor="end">16.1%</text>
+        <text x="488" y="120" class="lang-percent" text-anchor="end">16.1%</text>
         <circle cx="178" cy="144" r="4" fill="#f1e05a" />
         <text x="190" y="148" class="lang-name">JavaScript</text>
         <rect x="266" y="136" width="174" height="8" rx="4" fill="#1B2735" />
         <rect x="266" y="136" width="17.573999999999998" height="8" rx="4" fill="#f1e05a" />
-        <text x="470" y="148" class="lang-percent" text-anchor="end">10.1%</text>
+        <text x="488" y="148" class="lang-percent" text-anchor="end">10.1%</text>
         <circle cx="178" cy="172" r="4" fill="#e34c26" />
         <text x="190" y="176" class="lang-name">HTML</text>
         <rect x="266" y="164" width="174" height="8" rx="4" fill="#1B2735" />
         <rect x="266" y="164" width="5.5680000000000005" height="8" rx="2.7840000000000003" fill="#e34c26" />
-        <text x="470" y="176" class="lang-percent" text-anchor="end">3.2%</text>
+        <text x="488" y="176" class="lang-percent" text-anchor="end">3.2%</text>
         <circle cx="500" cy="88" r="4" fill="#663399" />
         <text x="512" y="92" class="lang-name">CSS</text>
         <rect x="588" y="80" width="174" height="8" rx="4" fill="#1B2735" />
         <rect x="588" y="80" width="5.394" height="8" rx="2.697" fill="#663399" />
-        <text x="792" y="92" class="lang-percent" text-anchor="end">3.1%</text>
+        <text x="810" y="92" class="lang-percent" text-anchor="end">3.1%</text>
         <circle cx="500" cy="116" r="4" fill="#00B4AB" />
         <text x="512" y="120" class="lang-name">Dart</text>
         <rect x="588" y="108" width="174" height="8" rx="4" fill="#1B2735" />
         <rect x="588" y="108" width="4.002" height="8" rx="2.001" fill="#00B4AB" />
-        <text x="792" y="120" class="lang-percent" text-anchor="end">2.3%</text>
+        <text x="810" y="120" class="lang-percent" text-anchor="end">2.3%</text>
         <circle cx="500" cy="144" r="4" fill="#514864" />
         <text x="512" y="148" class="lang-name">Other</text>
         <rect x="588" y="136" width="174" height="8" rx="4" fill="#1B2735" />
         <rect x="588" y="136" width="5.568000000000029" height="8" rx="2.7840000000000145" fill="#514864" />
-        <text x="792" y="148" class="lang-percent" text-anchor="end">3.2%</text>
+        <text x="810" y="148" class="lang-percent" text-anchor="end">3.2%</text>
       </g>
     </svg>
   
