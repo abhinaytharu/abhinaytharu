@@ -1,14 +1,13 @@
 
-    <svg width="844" height="177" viewBox="0 0 844 177" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="languages-title languages-desc">
-      <title id="languages-title">Most used programming languages</title>
-      <desc id="languages-desc">Language shares are shown as percentages, with remaining languages grouped as Other.</desc>
+    <svg width="844" height="202" viewBox="0 0 844 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="languages-title languages-desc">
+      <title id="languages-title">Programming language usage pie chart</title>
+      <desc id="languages-desc">A pie chart showing language shares as percentages, with remaining languages grouped as Other.</desc>
       <defs>
-        <clipPath id="languages-clip"><rect x="1" y="1" width="842" height="175" rx="17" /></clipPath>
-        <clipPath id="usage-clip"><rect x="32" y="143" width="780" height="10" rx="5" /></clipPath>
+        <clipPath id="languages-clip"><rect x="1" y="1" width="842" height="200" rx="17" /></clipPath>
         <radialGradient id="languages-purple"><stop stop-color="#7217FF" stop-opacity=".48" /><stop offset="1" stop-color="#7217FF" stop-opacity="0" /></radialGradient>
         <radialGradient id="languages-blue"><stop stop-color="#006EFF" stop-opacity=".4" /><stop offset="1" stop-color="#006EFF" stop-opacity="0" /></radialGradient>
       </defs>
-      <rect x="1" y="1" width="842" height="175" rx="17" fill="#08080D" stroke="#21163B" />
+      <rect x="1" y="1" width="842" height="200" rx="17" fill="#08080D" stroke="#21163B" />
       <g clip-path="url(#languages-clip)">
         <ellipse cx="210" cy="174" rx="250" ry="105" fill="url(#languages-purple)" />
         <ellipse cx="700" cy="174" rx="210" ry="95" fill="url(#languages-blue)" />
@@ -18,49 +17,34 @@
           .section-title { fill: #71618D; font-size: 10px; font-weight: 700; letter-spacing: 3px; }
           .category { fill: #9A70FF; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
           .lang-name { fill: #C9C1DA; font-size: 12px; font-weight: 600; }
+          .lang-percent { fill: #8B8498; font-size: 12px; }
           .empty-state { fill: #8B8498; font-size: 12px; }
-          .usage-label { fill: #71618D; font-size: 9px; font-weight: 700; letter-spacing: 2px; }
         </style>
         <text x="32" y="29" class="section-title">TECH STACK</text>
         <text x="32" y="60" class="category">LANGUAGES</text>
-        <g>
-        <rect x="135" y="43" width="112" height="28" rx="6" fill="#11111A" stroke="#382653" />
-        <circle cx="147" cy="57" r="4" fill="#dea584" />
-        <text x="157" y="61" class="lang-name">Rust 62.0%</text>
-      </g>
-      <g>
-        <rect x="257" y="43" width="154" height="28" rx="6" fill="#11111A" stroke="#382653" />
-        <circle cx="269" cy="57" r="4" fill="#3178c6" />
-        <text x="279" y="61" class="lang-name">TypeScript 16.1%</text>
-      </g>
-      <g>
-        <rect x="421" y="43" width="154" height="28" rx="6" fill="#11111A" stroke="#382653" />
-        <circle cx="433" cy="57" r="4" fill="#f1e05a" />
-        <text x="443" y="61" class="lang-name">JavaScript 10.1%</text>
-      </g>
-      <g>
-        <rect x="585" y="43" width="105" height="28" rx="6" fill="#11111A" stroke="#382653" />
-        <circle cx="597" cy="57" r="4" fill="#e34c26" />
-        <text x="607" y="61" class="lang-name">HTML 3.2%</text>
-      </g>
-      <g>
-        <rect x="700" y="43" width="98" height="28" rx="6" fill="#11111A" stroke="#382653" />
-        <circle cx="712" cy="57" r="4" fill="#663399" />
-        <text x="722" y="61" class="lang-name">CSS 3.1%</text>
-      </g>
-      <g>
-        <rect x="135" y="82" width="105" height="28" rx="6" fill="#11111A" stroke="#382653" />
-        <circle cx="147" cy="96" r="4" fill="#00B4AB" />
-        <text x="157" y="100" class="lang-name">Dart 2.3%</text>
-      </g>
-      <g>
-        <rect x="250" y="82" width="112" height="28" rx="6" fill="#11111A" stroke="#382653" />
-        <circle cx="262" cy="96" r="4" fill="#514864" />
-        <text x="272" y="100" class="lang-name">Other 3.2%</text>
-      </g>
-        <text x="32" y="133" class="usage-label">LANGUAGE USAGE</text>
-        <rect x="32" y="143" width="780" height="10" rx="5" fill="#17131F" />
-        <g clip-path="url(#usage-clip)"><rect x="32" y="143" width="483.6" height="10" fill="#dea584" /><rect x="515.6" y="143" width="125.58" height="10" fill="#3178c6" /><rect x="641.1800000000001" y="143" width="78.78" height="10" fill="#f1e05a" /><rect x="719.96" y="143" width="24.96" height="10" fill="#e34c26" /><rect x="744.9200000000001" y="143" width="24.18" height="10" fill="#663399" /><rect x="769.1" y="143" width="17.94" height="10" fill="#00B4AB" /><rect x="787.0400000000001" y="143" width="24.959999999999923" height="10" fill="#514864" /></g>
+        <circle cx="88" cy="124" r="45" fill="#17131F" />
+        <g><path d="M 88 124 L 88.000 79.000 A 45 45 0 1 1 57.195 156.804 Z" fill="#dea584" stroke="#08080D" stroke-width="1" /><path d="M 88 124 L 57.195 156.804 A 45 45 0 0 1 43.851 115.290 Z" fill="#3178c6" stroke="#08080D" stroke-width="1" /><path d="M 88 124 L 43.851 115.290 A 45 45 0 0 1 57.610 90.812 Z" fill="#f1e05a" stroke="#08080D" stroke-width="1" /><path d="M 88 124 L 57.610 90.812 A 45 45 0 0 1 64.850 85.411 Z" fill="#e34c26" stroke="#08080D" stroke-width="1" /><path d="M 88 124 L 64.850 85.411 A 45 45 0 0 1 72.757 81.660 Z" fill="#663399" stroke="#08080D" stroke-width="1" /><path d="M 88 124 L 72.757 81.660 A 45 45 0 0 1 79.013 79.907 Z" fill="#00B4AB" stroke="#08080D" stroke-width="1" /><path d="M 88 124 L 79.013 79.907 A 45 45 0 0 1 88.000 79.000 Z" fill="#514864" stroke="#08080D" stroke-width="1" /></g>
+        <circle cx="178" cy="83" r="4" fill="#dea584" />
+        <text x="190" y="87" class="lang-name">Rust</text>
+        <text x="470" y="87" class="lang-percent" text-anchor="end">62.0%</text>
+        <circle cx="178" cy="110" r="4" fill="#3178c6" />
+        <text x="190" y="114" class="lang-name">TypeScript</text>
+        <text x="470" y="114" class="lang-percent" text-anchor="end">16.1%</text>
+        <circle cx="178" cy="137" r="4" fill="#f1e05a" />
+        <text x="190" y="141" class="lang-name">JavaScript</text>
+        <text x="470" y="141" class="lang-percent" text-anchor="end">10.1%</text>
+        <circle cx="178" cy="164" r="4" fill="#e34c26" />
+        <text x="190" y="168" class="lang-name">HTML</text>
+        <text x="470" y="168" class="lang-percent" text-anchor="end">3.2%</text>
+        <circle cx="500" cy="83" r="4" fill="#663399" />
+        <text x="512" y="87" class="lang-name">CSS</text>
+        <text x="792" y="87" class="lang-percent" text-anchor="end">3.1%</text>
+        <circle cx="500" cy="110" r="4" fill="#00B4AB" />
+        <text x="512" y="114" class="lang-name">Dart</text>
+        <text x="792" y="114" class="lang-percent" text-anchor="end">2.3%</text>
+        <circle cx="500" cy="137" r="4" fill="#514864" />
+        <text x="512" y="141" class="lang-name">Other</text>
+        <text x="792" y="141" class="lang-percent" text-anchor="end">3.2%</text>
       </g>
     </svg>
   

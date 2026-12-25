@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&pause=1000&color=58A6FF&center=true&vCenter=true&width=435&lines=Hi%2C+I'm+Abhinay+%F0%9F%91%8B;Self-taught+Developer;Creative+Thinker;Tech+Explorer" alt="Typing introduction" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&pause=1000&color=58A6FF&center=true&vCenter=true&width=435&lines=Hi%2C+I'm+Abhinay+%F0%9F%91%8B;Artist;Self-taught+Developer;Creative+Thinker;Tech+Explorer" alt="Typing introduction" />
 </div>
 
 ## About Me
@@ -13,7 +13,7 @@
 <div align="center">
   <img src="./generated/stats.svg" alt="Repositories, stars, and commits" width="100%" />
   <br />
-  <img src="./generated/languages.svg" alt="Technology stack and top programming languages" width="100%" />
+  <img src="./generated/languages.svg" alt="Top programming languages and their usage percentages shown in a pie chart" width="100%" />
 </div>
 
 ## Connect

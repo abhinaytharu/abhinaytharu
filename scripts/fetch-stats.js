@@ -169,8 +169,6 @@ export function generateLanguageSVG(stats) {
     const width = 844;
     const chipStartX = 135;
     const chipMaxX = width - 28;
-    const barX = 32;
-    const barWidth = width - 64;
     const languages = stats.topLanguages
         .slice(0, 6)
         .filter((lang) => Number.isFinite(lang.percentage) && lang.percentage > 0)
@@ -221,28 +219,48 @@ export function generateLanguageSVG(stats) {
     langItems = langItems.trim();
 
     const hasLanguages = entries.length > 0;
-    const barTitleY = hasLanguages ? 43 + row * 39 + 51 : 0;
-    const barY = barTitleY + 10;
-    const height = Math.max(160, hasLanguages ? barY + 34 : 160);
-    let barOffset = 0;
-    const usageSegments = entries.map((lang, index) => {
-        const segmentWidth = index === entries.length - 1
-            ? barWidth - barOffset
-            : barWidth * (lang.percentage / 100);
-        const segment = segmentWidth > 0
-            ? `<rect x="${barX + barOffset}" y="${barY}" width="${segmentWidth}" height="10" fill="${escapeXml(lang.color)}" />`
-            : "";
-        barOffset += segmentWidth;
-        return segment;
+    const height = Math.max(190, 82 + Math.min(entries.length, 4) * 27 + 12);
+    const chartX = 88;
+    const chartY = 124;
+    const chartRadius = 45;
+    const legendX = [178, 500];
+    let angle = -90;
+    const pieSegments = entries.map((lang) => {
+        const startAngle = angle;
+        const angleSize = lang.percentage * 3.6;
+        angle += angleSize;
+
+        if (angleSize >= 359.99) {
+            return `<circle cx="${chartX}" cy="${chartY}" r="${chartRadius}" fill="${escapeXml(lang.color)}" />`;
+        }
+
+        const startRadians = startAngle * Math.PI / 180;
+        const endRadians = angle * Math.PI / 180;
+        const startX = chartX + chartRadius * Math.cos(startRadians);
+        const startY = chartY + chartRadius * Math.sin(startRadians);
+        const endX = chartX + chartRadius * Math.cos(endRadians);
+        const endY = chartY + chartRadius * Math.sin(endRadians);
+        const largeArc = angleSize > 180 ? 1 : 0;
+
+        return `<path d="M ${chartX} ${chartY} L ${startX.toFixed(3)} ${startY.toFixed(3)} A ${chartRadius} ${chartRadius} 0 ${largeArc} 1 ${endX.toFixed(3)} ${endY.toFixed(3)} Z" fill="${escapeXml(lang.color)}" stroke="#08080D" stroke-width="1" />`;
     }).join("");
+    const legendItems = entries.map((lang, index) => {
+        const column = Math.floor(index / 4);
+        const legendRow = index % 4;
+        const y = 87 + legendRow * 27;
+        const columnX = legendX[column];
+        return `
+        <circle cx="${columnX}" cy="${y - 4}" r="4" fill="${escapeXml(lang.color)}" />
+        <text x="${columnX + 12}" y="${y}" class="lang-name">${escapeXml(lang.name)}</text>
+        <text x="${columnX + 292}" y="${y}" class="lang-percent" text-anchor="end">${lang.percentage.toFixed(1)}%</text>`;
+    }).join("").trim();
 
     return `
     <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="languages-title languages-desc">
-      <title id="languages-title">Most used programming languages</title>
-      <desc id="languages-desc">Language shares are shown as percentages, with remaining languages grouped as Other.</desc>
+      <title id="languages-title">Programming language usage pie chart</title>
+      <desc id="languages-desc">A pie chart showing language shares as percentages, with remaining languages grouped as Other.</desc>
       <defs>
         <clipPath id="languages-clip"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" /></clipPath>
-        <clipPath id="usage-clip"><rect x="${barX}" y="${barY}" width="${barWidth}" height="10" rx="5" /></clipPath>
         <radialGradient id="languages-purple"><stop stop-color="#7217FF" stop-opacity=".48" /><stop offset="1" stop-color="#7217FF" stop-opacity="0" /></radialGradient>
         <radialGradient id="languages-blue"><stop stop-color="#006EFF" stop-opacity=".4" /><stop offset="1" stop-color="#006EFF" stop-opacity="0" /></radialGradient>
       </defs>
@@ -256,15 +274,14 @@ export function generateLanguageSVG(stats) {
           .section-title { fill: #71618D; font-size: 10px; font-weight: 700; letter-spacing: 3px; }
           .category { fill: #9A70FF; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
           .lang-name { fill: #C9C1DA; font-size: 12px; font-weight: 600; }
+          .lang-percent { fill: #8B8498; font-size: 12px; }
           .empty-state { fill: #8B8498; font-size: 12px; }
-          .usage-label { fill: #71618D; font-size: 9px; font-weight: 700; letter-spacing: 2px; }
         </style>
         <text x="32" y="29" class="section-title">TECH STACK</text>
         <text x="32" y="60" class="category">LANGUAGES</text>
-        ${langItems}
-        ${hasLanguages ? `<text x="${barX}" y="${barTitleY}" class="usage-label">LANGUAGE USAGE</text>
-        <rect x="${barX}" y="${barY}" width="${barWidth}" height="10" rx="5" fill="#17131F" />
-        <g clip-path="url(#usage-clip)">${usageSegments}</g>` : ""}
+        ${hasLanguages ? `<circle cx="${chartX}" cy="${chartY}" r="${chartRadius}" fill="#17131F" />
+        <g>${pieSegments}</g>
+        ${legendItems}` : langItems}
       </g>
     </svg>
   `;
