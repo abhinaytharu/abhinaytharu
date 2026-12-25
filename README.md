@@ -5,7 +5,7 @@
 ## About Me
 
 <div align="center">
-  <img src="./generated/about.svg" alt="About Abhinay: self-taught developer interested in practical solutions, web development, automation, and developer tools. Builds with JavaScript and Node.js, explores GitHub Actions and APIs, values clean code, and is open to collaboration." width="100%" />
+  <img src="./generated/about.svg" alt="About Abhinay: self-taught developer building practical projects and exploring new ideas." width="100%" />
 </div>
 
 ## GitHub Stats

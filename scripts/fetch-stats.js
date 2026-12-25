@@ -289,25 +289,12 @@ export function generateLanguageSVG(stats) {
 
 export function generateAboutSVG() {
     const width = 844;
-    const height = 236;
-    const highlights = [
-        "Building projects with JavaScript and Node.js",
-        "Exploring GitHub Actions and API integrations",
-        "Improving my understanding of clean, maintainable code",
-        "Open to collaboration on interesting ideas and useful tools",
-    ];
-    const highlightItems = highlights.map((highlight, index) => {
-        const y = 123 + index * 26;
-        const color = index % 2 === 0 ? "#9A70FF" : "#60A5FA";
-        return `
-        <circle cx="39" cy="${y - 4}" r="3" fill="${color}" />
-        <text x="53" y="${y}" class="highlight">${escapeXml(highlight)}</text>`;
-    }).join("").trim();
+    const height = 110;
 
     return `
     <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="about-title about-desc">
       <title id="about-title">About Abhinay</title>
-      <desc id="about-desc">A self-taught developer who enjoys turning ideas into practical solutions and learning by building. Interested in web development, automation, and developer tools.</desc>
+      <desc id="about-desc">Self-taught developer building practical projects and exploring new ideas.</desc>
       <defs>
         <clipPath id="about-clip"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" /></clipPath>
         <radialGradient id="about-purple"><stop stop-color="#7217FF" stop-opacity=".42" /><stop offset="1" stop-color="#7217FF" stop-opacity="0" /></radialGradient>
@@ -315,19 +302,16 @@ export function generateAboutSVG() {
       </defs>
       <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" fill="#08080D" stroke="#21163B" />
       <g clip-path="url(#about-clip)">
-        <ellipse cx="160" cy="248" rx="260" ry="120" fill="url(#about-purple)" />
-        <ellipse cx="710" cy="246" rx="230" ry="115" fill="url(#about-blue)" />
+        <ellipse cx="160" cy="122" rx="260" ry="85" fill="url(#about-purple)" />
+        <ellipse cx="710" cy="120" rx="230" ry="80" fill="url(#about-blue)" />
       </g>
       <g font-family="Segoe UI, Ubuntu, sans-serif">
         <style>
           .section-title { fill: #9A70FF; font-size: 11px; font-weight: 700; letter-spacing: 3px; }
           .intro { fill: #D7D2E2; font-size: 14px; }
-          .highlight { fill: #A9A3B5; font-size: 12px; }
         </style>
         <text x="32" y="31" class="section-title">ABOUT ME</text>
-        <text x="32" y="62" class="intro">I'm a self-taught developer who enjoys turning ideas into practical solutions and learning by building.</text>
-        <text x="32" y="84" class="intro">My interests include web development, automation, and developer tools.</text>
-        ${highlightItems}
+        <text x="32" y="68" class="intro">Self-taught developer building practical projects and exploring new ideas.</text>
       </g>
     </svg>
   `.trim();

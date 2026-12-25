@@ -1,32 +1,22 @@
-<svg width="844" height="236" viewBox="0 0 844 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="about-title about-desc">
+<svg width="844" height="110" viewBox="0 0 844 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="about-title about-desc">
       <title id="about-title">About Abhinay</title>
-      <desc id="about-desc">A self-taught developer who enjoys turning ideas into practical solutions and learning by building. Interested in web development, automation, and developer tools.</desc>
+      <desc id="about-desc">Self-taught developer building practical projects and exploring new ideas.</desc>
       <defs>
-        <clipPath id="about-clip"><rect x="1" y="1" width="842" height="234" rx="17" /></clipPath>
+        <clipPath id="about-clip"><rect x="1" y="1" width="842" height="108" rx="17" /></clipPath>
         <radialGradient id="about-purple"><stop stop-color="#7217FF" stop-opacity=".42" /><stop offset="1" stop-color="#7217FF" stop-opacity="0" /></radialGradient>
         <radialGradient id="about-blue"><stop stop-color="#006EFF" stop-opacity=".32" /><stop offset="1" stop-color="#006EFF" stop-opacity="0" /></radialGradient>
       </defs>
-      <rect x="1" y="1" width="842" height="234" rx="17" fill="#08080D" stroke="#21163B" />
+      <rect x="1" y="1" width="842" height="108" rx="17" fill="#08080D" stroke="#21163B" />
       <g clip-path="url(#about-clip)">
-        <ellipse cx="160" cy="248" rx="260" ry="120" fill="url(#about-purple)" />
-        <ellipse cx="710" cy="246" rx="230" ry="115" fill="url(#about-blue)" />
+        <ellipse cx="160" cy="122" rx="260" ry="85" fill="url(#about-purple)" />
+        <ellipse cx="710" cy="120" rx="230" ry="80" fill="url(#about-blue)" />
       </g>
       <g font-family="Segoe UI, Ubuntu, sans-serif">
         <style>
           .section-title { fill: #9A70FF; font-size: 11px; font-weight: 700; letter-spacing: 3px; }
           .intro { fill: #D7D2E2; font-size: 14px; }
-          .highlight { fill: #A9A3B5; font-size: 12px; }
         </style>
         <text x="32" y="31" class="section-title">ABOUT ME</text>
-        <text x="32" y="62" class="intro">I'm a self-taught developer who enjoys turning ideas into practical solutions and learning by building.</text>
-        <text x="32" y="84" class="intro">My interests include web development, automation, and developer tools.</text>
-        <circle cx="39" cy="119" r="3" fill="#9A70FF" />
-        <text x="53" y="123" class="highlight">Building projects with JavaScript and Node.js</text>
-        <circle cx="39" cy="145" r="3" fill="#60A5FA" />
-        <text x="53" y="149" class="highlight">Exploring GitHub Actions and API integrations</text>
-        <circle cx="39" cy="171" r="3" fill="#9A70FF" />
-        <text x="53" y="175" class="highlight">Improving my understanding of clean, maintainable code</text>
-        <circle cx="39" cy="197" r="3" fill="#60A5FA" />
-        <text x="53" y="201" class="highlight">Open to collaboration on interesting ideas and useful tools</text>
+        <text x="32" y="68" class="intro">Self-taught developer building practical projects and exploring new ideas.</text>
       </g>
     </svg>
