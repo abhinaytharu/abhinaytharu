@@ -20,15 +20,14 @@ I'm a self-taught developer who enjoys turning ideas into practical solutions an
 
 ## Connect
 
-<p align="left">
-  <a href="https://github.com/abhinaytharu">
-    <img src="https://img.shields.io/badge/GitHub-abhinaytharu-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile" />
-  </a>
+<p align="center">
   <a href="https://www.linkedin.com/in/abhinaytharu/">
-    <img src="https://img.shields.io/badge/LinkedIn-abhinaytharu-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn profile" />
+    <img src="https://img.shields.io/badge/LinkedIn-0D1117?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn profile" />
   </a>
   <a href="mailto:abhinaytharu5@gmail.com">
-    <img src="https://img.shields.io/badge/Email-abhinaytharu5@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email address" />
+    <img src="https://img.shields.io/badge/Email-0D1117?style=for-the-badge&logo=gmail&logoColor=EA4335" alt="Email abhinaytharu5@gmail.com" />
   </a>
-  <img src="https://img.shields.io/badge/Discord-abhinaytharu-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord username" />
+  <a href="https://discord.com/users/762504348516876288">
+    <img src="https://img.shields.io/badge/Discord-0D1117?style=for-the-badge&logo=discord&logoColor=5865F2" alt="Discord abhinaytharu" />
+  </a>
 </p>
